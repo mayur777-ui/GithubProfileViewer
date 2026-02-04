@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GitHub Profile Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="grid"></div>
+  </div>
+
+  <main class="app">
+    <header class="header">
+      <div class="brand" title="GitHub Profile Finder">
+        <svg class="gh" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+        <div>
+          <div class="title">GitHub Finder</div>
+          <div class="subtitle">Search users. Preview stats and repos.</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <form id="searchForm" class="search" autocomplete="off">
+        <label class="sr-only" for="usernameInput">GitHub username</label>
+        <div class="inputWrap">
+          <span class="inputIcon" aria-hidden="true">@</span>
+          <input id="usernameInput" type="text" placeholder="octocat" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" />
+          <div id="suggestions" class="suggestions hidden" role="listbox" aria-label="Recent searches"></div>
+        </div>
+        <button id="searchBtn" class="btn" type="submit">
+          <span class="btnIcon" aria-hidden="true">⌕</span>
+          <span class="btnText">Search</span>
+        </button>
+      </form>
+
+      <div class="row">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <button id="clearHistoryBtn" class="btn ghost" type="button">Clear</button>
+      </div>
+
+      <div class="chips" aria-label="Recent searches" id="history"></div>
+    </section>
+
+    <!-- Skeleton Loader -->
+    <section id="skeleton" class="card skeleton hidden" aria-hidden="true">
+      <div class="cardTop">
+        <div class="avatar-skeleton shimmer"></div>
+        <div class="block">
+          <div class="line shimmer" style="width: 62%"></div>
+          <div class="line shimmer" style="width: 44%"></div>
+          <div class="line shimmer" style="width: 88%"></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill shimmer"></div>
+        <div class="pill shimmer"></div>
+        <div class="pill shimmer"></div>
+      </div>
+      <div class="repos">
+        <div class="repoRow shimmer"></div>
+        <div class="repoRow shimmer"></div>
+        <div class="repoRow shimmer"></div>
+      </div>
+    </section>
+
+    <!-- Profile Card -->
+    <section id="profile" class="card hidden" aria-label="Profile">
+      <div class="cardTop">
+        <img id="avatar" class="avatar" alt="" />
+        <div class="who">
+          <div class="nameLine">
+            <h2 id="name" class="name"></h2>
+            <span id="badge" class="badge hidden"></span>
+          </div>
+          <a id="login" class="login" href="#" target="_blank" rel="noreferrer"></a>
+          <p id="bio" class="bio"></p>
+
+          <div class="meta" id="meta"></div>
+          <div class="actions">
+            <a id="profileLink" class="btn" href="#" target="_blank" rel="noreferrer">View profile</a>
+            <button id="copyBtn" class="btn ghost" type="button">Copy link</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="pill"><span class="k">Repos</span><strong id="repos"></strong></div>
+        <div class="pill"><span class="k">Followers</span><strong id="followers"></strong></div>
+        <div class="pill"><span class="k">Following</span><strong id="following"></strong></div>
+      </div>
+
+      <div class="reposHeader">
+        <h3 class="h3">Recent repos</h3>
+        <select id="repoSort" class="select" aria-label="Repo sort">
+          <option value="updated">Updated</option>
+          <option value="stars">Stars</option>
+          <option value="forks">Forks</option>
+        </select>
+      </div>
+      <div id="reposList" class="repos"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Powered by the public GitHub API</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
